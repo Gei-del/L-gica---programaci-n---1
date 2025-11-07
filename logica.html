@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ordenar Números</title>
+</head>
+<body>
+  <div id="resultado"></div>
+
+  <script>
+    let num1 = Number(prompt("Ingresa el primer número:"));
+    let num2 = Number(prompt("Ingresa el segundo número:"));
+    let num3 = Number(prompt("Ingresa el tercer número:"));
+
+    let resultado = document.getElementById("resultado");
+
+    if (isNaN(num1) || isNaN(num2) || isNaN(num3)) {
+      resultado.textContent = "Error: Debes ingresar solo números.";
+    } else if (num1 === num2 && num2 === num3) {
+      resultado.textContent = "Los tres números son iguales.";
+    } else {
+      let numeros = [num1, num2, num3];
+
+      let mayorMenor = [...numeros].sort((a, b) => b - a);
+      let menorMayor = [...numeros].sort((a, b) => a - b);
+
+      console.log("de mayor a menor: ", mayorMenor.join(","));
+      console.log("de menor a mayor: ", menorMayor.join(","));
+
+      resultado.innerHTML = `
+        <strong>De mayor a menor:</strong> ${mayorMenor.join(", ")} <br>
+        <strong>De menor a mayor:</strong> ${menorMayor.join(", ")}`;
+    }
+  </script>
+</body>
+</html>
